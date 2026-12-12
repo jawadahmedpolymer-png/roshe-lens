@@ -148,6 +148,7 @@ struct HomeView: View {
 struct ResultView: View {
     @Environment(AppState.self) private var state
     let image: UIImage
+    @State private var showZoom = false
 
     var body: some View {
         @Bindable var state = state
@@ -163,14 +164,37 @@ struct ResultView: View {
                     state.selected = $0
                 }
                 .clipShape(RoundedRectangle(cornerRadius: 12))
-                Text("Tap any line to hear it, see pinyin or copy it.")
+                .overlay(alignment: .topTrailing) {
+                    Button { showZoom = true } label: {
+                        Image(systemName: "arrow.up.left.and.arrow.down.right")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(Color.ink)
+                            .frame(width: 38, height: 38)
+                            .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom),
+                                        in: Circle())
+                            .shadow(color: .black.opacity(0.4), radius: 6)
+                    }
+                    .padding(8)
+                    .accessibilityLabel("Open zoom view")
+                }
+                // Pinching the screenshot opens the full-screen zoom view.
+                .simultaneousGesture(
+                    MagnifyGesture().onChanged { v in
+                        if v.magnification > 1.08, !showZoom { showZoom = true }
+                    }
+                )
+                Text("Pinch the screenshot to zoom. Tap any line to hear it, see pinyin or copy it.")
                     .font(.caption).foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
                 lineList
             }
             .padding(14)
         }
         .sheet(item: $state.selected) { b in
             DetailSheet(block: b)
+        }
+        .fullScreenCover(isPresented: $showZoom) {
+            ZoomViewer(image: image)
         }
     }
 
