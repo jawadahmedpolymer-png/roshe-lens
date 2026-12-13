@@ -70,6 +70,7 @@ struct HomeView: View {
     @State private var showCamera = false
     @State private var showHistory = false
     @State private var showSetup = false
+    @State private var showListen = false
 
     var body: some View {
         ScrollView {
@@ -91,6 +92,16 @@ struct HomeView: View {
                         .background(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom),
                                     in: RoundedRectangle(cornerRadius: 14))
                         .foregroundStyle(Color.ink)
+                }
+
+                Button { showListen = true } label: {
+                    Label("Live listen: speech to text", systemImage: "waveform.and.mic")
+                        .font(.headline)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 15)
+                        .background(Color.panel, in: RoundedRectangle(cornerRadius: 14))
+                        .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.gold.opacity(0.6)))
+                        .foregroundStyle(Color.goldLight)
                 }
 
                 HStack(spacing: 12) {
@@ -128,6 +139,7 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showHistory) { HistoryView() }
         .sheet(isPresented: $showSetup) { SetupView() }
+        .fullScreenCover(isPresented: $showListen) { ListenView() }
     }
 
     private func tile(_ title: String, _ icon: String, _ sub: String, action: @escaping () -> Void) -> some View {

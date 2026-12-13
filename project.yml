@@ -13,12 +13,16 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Roshe Lens
-        CFBundleShortVersionString: "2.1"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "2.2"
+        CFBundleVersion: "4"
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIUserInterfaceStyle: Dark
+        NSMicrophoneUsageDescription: Roshe Lens listens to speech so it can translate it live.
+        NSSpeechRecognitionUsageDescription: Roshe Lens turns speech into text so it can translate it.
+        UIBackgroundModes:
+          - audio
         NSCameraUsageDescription: Roshe Lens uses the camera to translate menus, signs and labels.
         NSPhotoLibraryAddUsageDescription: Roshe Lens saves translated screens to your Photos when you ask.
     settings:
