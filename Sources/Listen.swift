@@ -335,7 +335,7 @@ struct ListenView: View {
                         .background(Color.panel, in: Circle())
                 }
                 Spacer()
-                Text("LIVE LISTEN")
+                Text("ROSHE TALK")
                     .font(.system(size: 17, weight: .bold, design: .serif))
                     .tracking(2)
                     .foregroundStyle(LinearGradient(colors: [.goldLight, .gold], startPoint: .top, endPoint: .bottom))

@@ -95,7 +95,7 @@ struct HomeView: View {
                 }
 
                 Button { showListen = true } label: {
-                    Label("Live listen: speech to text", systemImage: "waveform.and.mic")
+                    Label("Roshe Talk: live speech translation", systemImage: "waveform.and.mic")
                         .font(.headline)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 15)
